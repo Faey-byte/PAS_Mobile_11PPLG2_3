@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart' hide Image;
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pas_mobile_11pplg2_3/controllers/product_controller.dart';
 import 'package:pas_mobile_11pplg2_3/widgets/widget_bookmark.dart';
 import 'package:pas_mobile_11pplg2_3/models/product_model.dart';
+
 class ProductPage extends StatelessWidget {
   ProductPage({super.key});
 
@@ -56,7 +57,7 @@ class ProductPage extends StatelessWidget {
                         ClipRRect(
                           borderRadius: BorderRadius.circular(12),
                           child: Image.network(
-                            produk.image,
+                            produk.image.medium,
                             width: 80,
                             height: 80,
                             fit: BoxFit.cover,
@@ -82,20 +83,21 @@ class ProductPage extends StatelessWidget {
                               const SizedBox(height: 6),
 
                               Text(
-                              "\$${produk.genres}",
-                              style: const TextStyle(
-                                fontSize: 15,
-                                color: Colors.blue,
-                                fontWeight: FontWeight.normal,
+                                produk.genres.toString(),
+                                style: const TextStyle(
+                                  fontSize: 15,
+                                  color: Colors.blue,
+                                  fontWeight: FontWeight.normal,
+                                ),
                               ),
-                            ),
                             ],
                           ),
                         ),
 
                         WidgetBookmark(
                           initialValue: produk.isBookmarked,
-                          onChanged: (value) => controller.toggleBookmark(produk),
+                          onChanged: (value) =>
+                              controller.toggleBookmark(produk),
                         ),
                       ],
                     ),

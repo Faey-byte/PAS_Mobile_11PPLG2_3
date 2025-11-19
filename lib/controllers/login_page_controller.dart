@@ -28,6 +28,7 @@ class LoginPageController extends GetxController {
           if(loginResponse.status && loginResponse.token.isNotEmpty){
             final prefs = await SharedPreferences.getInstance();
             await prefs.setString("token", loginResponse.token);
+            isLoading.value = false;
             Get.offAllNamed(AppRoutes.homepage);
           }
       }else{

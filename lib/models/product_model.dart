@@ -32,7 +32,7 @@ class ProductModel {
     Network? webChannel;
     Country? dvdCountry;
     Externals externals;
-    Image image;
+    ProductImage image;
     String summary;
     int updated;
     Links links;
@@ -85,7 +85,7 @@ class ProductModel {
         webChannel: json["webChannel"] == null ? null : Network.fromJson(json["webChannel"]),
         dvdCountry: json["dvdCountry"] == null ? null : Country.fromJson(json["dvdCountry"]),
         externals: Externals.fromJson(json["externals"]),
-        image: Image.fromJson(json["image"]),
+        image: ProductImage.fromJson(json["image"]),
         summary: json["summary"],
         updated: json["updated"],
         links: Links.fromJson(json["_links"]),
@@ -272,16 +272,16 @@ final genreValues = EnumValues({
     "Western": Genre.WESTERN
 });
 
-class Image {
+class ProductImage {
     String medium;
     String original;
 
-    Image({
+    ProductImage({
         required this.medium,
         required this.original,
     });
 
-    factory Image.fromJson(Map<String, dynamic> json) => Image(
+    factory ProductImage.fromJson(Map<String, dynamic> json) => ProductImage(
         medium: json["medium"],
         original: json["original"],
     );
@@ -291,7 +291,7 @@ class Image {
         "original": original,
     };
 
-  static Widget? network(Image image, {required int width, required int height, required BoxFit fit}) {}
+  static Widget? network(ProductImage image, {required int width, required int height, required BoxFit fit}) {}
 }
 
 enum Language {
